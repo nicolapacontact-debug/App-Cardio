@@ -1,0 +1,31 @@
+SUIVI CARDIO — mettre l'appli en ligne avec GitHub Pages
+=========================================================
+
+Contenu du dossier
+- index.html            : la page « Télécharger l'appli » (c'est la page d'accueil du site)
+- app/index.html        : l'appli elle-même
+- manifest.webmanifest  : nom, couleurs et icônes de l'appli
+- sw.js                 : le fonctionnement hors connexion
+- icons/                : les icônes (ton logo)
+
+Étapes (une seule fois)
+1. Sur github.com, connecte-toi, puis « New repository » (nouveau dépôt).
+   Nom conseillé : suivi-cardio. Choisis « Public ». Valide.
+2. Dans le dépôt, clique « Add file » > « Upload files ».
+   Glisse TOUT le contenu du dossier (index.html, manifest.webmanifest, sw.js, et les dossiers app et icons).
+   Important : les dossiers doivent être envoyés avec leurs fichiers (app/index.html, icons/...).
+   Clique « Commit changes ».
+3. Va dans « Settings » > « Pages ».
+   Sous « Build and deployment », « Source » : « Deploy from a branch ».
+   Branche : main, dossier : / (root). Clique « Save ».
+4. Attends 1 à 2 minutes. L'adresse apparaît en haut de la page Pages :
+   https://TON-PSEUDO.github.io/suivi-cardio/
+   C'est le lien à donner à tes clients (la page de téléchargement s'ouvre en premier).
+
+Pour mettre à jour l'appli plus tard
+- Remplace le fichier app/index.html sur GitHub (« Add file » > « Upload files », même nom).
+- Ouvre sw.js, change 'suivi-cardio-v1' en 'suivi-cardio-v2' (puis v3, etc.). Sans ça, les téléphones peuvent garder l'ancienne version.
+
+Rappels
+- Les données de chaque personne restent sur son téléphone (aucun compte, aucun serveur).
+- Le lien d'agenda dans l'appli utilise automatiquement la nouvelle adresse.

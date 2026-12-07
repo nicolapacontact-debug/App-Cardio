@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Suivi cardio</title>
+<meta name="theme-color" content="#1d44b0">
+<meta name="description" content="Installe l’appli Suivi cardio sur ton téléphone, gratuitement.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3ede1;--surface:#fcf9f2;--ink:#14203d;--muted:#625d50;--line:#dcd2bd;--brand:#1d44b0;--on-brand:#fff;--hint:#e9e3d3;
+ --fd:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;--fb:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1322;--surface:#131d33;--ink:#eaf0fc;--muted:#9fadcc;--line:#27365a;--brand:#2a4fb8;--hint:#18274a;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.55;
+ padding:max(22px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-top:10px}
+.hero img{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 24px rgba(20,32,61,.25)}
+h1{font-family:var(--fd);font-size:3rem;line-height:1;margin:6px 0 0;text-transform:uppercase;letter-spacing:.03em}
+.hero p{margin:0;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+h2{font-family:var(--fd);font-size:1.5rem;text-transform:uppercase;letter-spacing:.03em;margin:0;line-height:1.1}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:0;border-radius:12px;background:var(--brand);color:var(--on-brand);
+ font:700 1.05rem var(--fb);text-decoration:none;width:100%;cursor:pointer;padding:12px 18px;text-align:center}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+ol li{display:flex;gap:12px;align-items:flex-start;counter-increment:s}
+ol li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 1.1rem var(--fd)}
+li span{min-width:0}
+.hl{outline:3px solid var(--brand);outline-offset:3px}
+.note{background:var(--hint);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.small{font-size:.86rem;color:var(--muted)}
+.ico{display:inline-block;vertical-align:-4px;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ul.feat{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <img src="icons/icon-192.png" alt="" width="96" height="96">
+    <h1>Suivi cardio</h1>
+    <p>Mon carnet d’activité, gratuit, sur ton téléphone.</p>
+  </header>
+
+  <section class="card" id="inapp" hidden>
+    <div class="note"><b>Ouvre cette page dans ton navigateur.</b> Depuis Instagram, Facebook ou une messagerie, l’installation ne marche pas : appuie sur les trois points ou sur l’icône de partage, puis « Ouvrir dans Safari » (iPhone) ou « Ouvrir dans Chrome » (Android).</div>
+  </section>
+
+  <section class="card">
+    <h2>Installer l’appli</h2>
+    <button class="btn" id="install" hidden>Installer l’appli</button>
+    <p class="small" id="installMsg" hidden></p>
+
+    <div id="ios" class="card" style="background:transparent;padding:12px">
+      <b>Sur iPhone (Safari)</b>
+      <ol>
+        <li><span>Ouvre cette page dans <b>Safari</b>.</span></li>
+        <li><span>Appuie sur le bouton <b>Partager</b> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3M7 8l5-5 5 5M5 12v8h14v-8"/></svg> en bas de l’écran.</span></li>
+        <li><span>Choisis <b>« Sur l’écran d’accueil »</b>, puis <b>Ajouter</b>.</span></li>
+      </ol>
+    </div>
+
+    <div id="android" class="card" style="background:transparent;padding:12px">
+      <b>Sur Android (Chrome)</b>
+      <ol>
+        <li><span>Ouvre cette page dans <b>Chrome</b>.</span></li>
+        <li><span>Appuie sur <b>Installer l’appli</b> ci-dessus. Si le bouton n’apparaît pas : menu <b>⋮</b> en haut à droite.</span></li>
+        <li><span>Choisis <b>« Installer l’application »</b> (ou « Ajouter à l’écran d’accueil »).</span></li>
+      </ol>
+    </div>
+    <p class="small">L’icône Suivi cardio apparaît ensuite parmi tes applis, et s’ouvre en plein écran, même sans connexion.</p>
+  </section>
+
+  <a class="btn ghost" href="app/">Ouvrir sans installer</a>
+
+  <section class="card">
+    <h2>Ce que tu trouves dedans</h2>
+    <ul class="feat">
+      <li><span>Des séances guidées sur chaque machine, avec chrono et RPE.</span></li>
+      <li><span>Trois programmes pour progresser : endurance, pyramidal, intervalles.</span></li>
+      <li><span>Ton suivi de la semaine, tes records et le partage de ta séance.</span></li>
+    </ul>
+    <p class="small">Tes données restent sur ton téléphone. Si tu supprimes l’appli ou changes de téléphone, elles sont perdues.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+var ua=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/i.test(ua);
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+if(standalone){location.replace('app/');return;}
+if(/FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|TikTok/i.test(ua)){document.getElementById('inapp').hidden=false;}
+if(ios&&!android)document.getElementById('android').hidden=true;
+else if(android)document.getElementById('ios').hidden=true;
+var ev=null,btn=document.getElementById('install'),msg=document.getElementById('installMsg');
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;btn.hidden=false;});
+btn.addEventListener('click',function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(c){ev=null;btn.hidden=true;if(c&&c.outcome==='accepted'){msg.hidden=false;msg.textContent='C’est installé ! Cherche l’icône Suivi cardio sur ton écran d’accueil.';}});});
+window.addEventListener('appinstalled',function(){btn.hidden=true;msg.hidden=false;msg.textContent='C’est installé ! Cherche l’icône Suivi cardio sur ton écran d’accueil.';});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+})();
+</script>
+</body>
+</html>
